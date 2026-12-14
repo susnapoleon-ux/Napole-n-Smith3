@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para mi Princhecha preciosa</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at bottom, #1b2735 0%, #090a0f 100%);
+      font-family: 'Georgia', serif;
+      overflow-x: hidden;
+      padding: 20px;
+    }
+
+    .escena {
+      position: relative;
+      width: 320px;
+      height: 210px;
+      cursor: pointer;
+      transition: transform 0.6s ease;
+      margin-top: 140px;
+    }
+
+  
+    .sobre-fondo {
+      position: absolute;
+      inset: 0;
+      background-color: #2c3e50;
+      border-radius: 0 0 12px 12px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+      z-index: 1;
+    }
+
+    
+    .sobre-frente {
+      position: absolute;
+      inset: 0;
+      border-left: 160px solid #34495e;
+      border-right: 160px solid #34495e;
+      border-bottom: 115px solid #3d566e;
+      border-top: 95px solid transparent;
+      border-radius: 0 0 12px 12px;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .solapa {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 160px solid transparent;
+      border-right: 160px solid transparent;
+      border-top: 115px solid #46627f;
+      transform-origin: top;
+      transition: transform 0.6s ease, z-index 0.2s ease 0.3s;
+      z-index: 4;
+    }
+
+    .sello {
+      position: absolute;
+      top: 92px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 38px;
+      height: 38px;
+      background-color: #c0392b;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fadbd8;
+      font-size: 16px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+      z-index: 5;
+      transition: opacity 0.3s ease;
+    }
+
+    .carta {
+      position: absolute;
+      bottom: 10px;
+      left: 14px;
+      width: 292px;
+      height: 185px;
+      background: #fdfbf7;
+      color: #2c2c2c;
+      border-radius: 8px;
+      padding: 18px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+      z-index: 2;
+      overflow: hidden;
+      transition: 
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.35s,
+        height 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.35s,
+        z-index 0.1s ease 0.45s;
+    }
+
+    .marco-imagen {
+      width: 100%;
+      background: #ffffff;
+      padding: 6px 6px 14px 6px;
+      border-radius: 4px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .marco-imagen img {
+      width: 100%;
+      max-height: 210px;
+      object-fit: cover;
+      border-radius: 2px;
+      display: block;
+    }
+
+    .pie-foto {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.78rem;
+      color: #777;
+      font-style: italic;
+    }
+
+    .carta h2 {
+      margin: 0 0 10px 0;
+      font-size: 1.15rem;
+      color: #1b2735;
+    }
+
+    .carta p {
+      margin: 0 0 12px 0;
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+
+    .firma {
+      margin-top: 14px;
+      text-align: right;
+      font-style: italic;
+      color: #1b2735;
+    }
+
+    .instruccion {
+      margin-top: 28px;
+      color: #a0b0c0;
+      font-family: sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+      transition: opacity 0.4s ease;
+    }
+
+    /* --- ANIMACIÓN AL ABRIR --- */
+    .escena.abierto .solapa {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .escena.abierto .sello {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .escena.abierto .carta {
+      transform: translateY(-230px);
+      height: 440px;
+      z-index: 6;
+      overflow-y: auto;
+    }
+
+    .escena.abierto + .instruccion {
+      opacity: 0;
+    }
+
+    
+    .carta::-webkit-scrollbar {
+      width: 5px;
+    }
+    .carta::-webkit-scrollbar-thumb {
+      background: #ccc;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="escena" onclick="this.classList.toggle('abierto')">
+    <div class="sobre-fondo"></div>
+    <div class="solapa"></div>
+    <div class="sello">✦</div>
+
+    <div class="carta" onclick="event.stopPropagation()">
+      <!-- Imagen dentro de la carta -->
+      <div class="marco-imagen">
+        <img src="Imagenes/Fau.jpeg" alt="Nuestro recuerdo">
+        <span class="pie-foto">Un detalle especial para mi amorcito :3.</span>
+      </div>
+
+      <h2>Para ti mi pastelito</h2>
+      <p>
+        No se a que horas estes leyendo esto pero queria repetirte lo mucho que te amo y como quisiera estar contigo en estos momentos, abrazarte y poder besarte, no nos hemos visto ya hace unas semanas pero mi amor por ti sigue fuerte, quisiera poder abrazarte en este enorme frio que hace, sentir tu carlorcito, y poder hacer cosas divertidas juntos :D.
+      </p>
+      <p>
+       y bueno, no se cuando te vere presencialmente pero ese dia sera un dia hermoso y espero ver tu linda sonrisa una vez mas si Dios me lo permite escuhar tus frases, el "Eh moñino" o que tu me digas "So" cuando yo diga que, o incluso presumirme tu melena XD, aun asi te deseo una bonita mañana, tarde o noche si es que te dio curiosidad por ver la carta. Te amo mucho mi princesa Génesis. (˶ᵔ ᵕ ᵔ˶)
+      </p>
+      <div class="firma">
+        Con cariño de tu niño preshicho,<br>
+        <strong>Napoleón</strong>
+      </div>
+    </div>
+
+    <div class="sobre-frente"></div>
+  </div>
+
+  <div class="instruccion">Oye Génesis!! abre este sobre.</div>
+
+</body>
+</html>
